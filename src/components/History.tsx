@@ -1,0 +1,2 @@
+import { ACTION, ago } from '@/lib/format';
+export const History = ({ rows }: { rows: any[] }) => rows.length ? <ol className="space-y-3.5">{rows.map((h) => <li key={h.id} className="text-[14px]"><p><b>{h.admin ?? 'Former admin'}</b> {ACTION[h.action] ?? h.action}{h.action === 'contestant.remove' ? `: ${h.targetName}` : ''}</p>{h.reason ? <p className="text-muted [overflow-wrap:anywhere]">{h.reason}</p> : null}<p className="text-[13px] text-muted">{ago(h.createdAt)}</p></li>)}</ol> : <p className="text-[14px] text-muted">The admin team has not changed anything here.</p>;

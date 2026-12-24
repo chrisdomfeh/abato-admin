@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/mulish';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --raised: #e8ecf1; --line: #dce1e8; --ink: #0e111a; --muted: #5a6274; --primary: #0e111a; --onprimary: #ffffff;
+  --goldink: #825500; --success: #0b7048; --danger: #b92828; --bar: #b87900; color-scheme: light;
+}
+.dark {
+  --bg: #0a0c13; --surface: #151926; --raised: #222839; --line: #2a3145; --ink: #f5f6fa; --muted: #a1a8bb; --primary: #f7b21b; --onprimary: #0e111a;
+  --goldink: #f7b21b; --success: #52cc95; --danger: #ff8078; --bar: #c98500; color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-line: var(--line); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-primary: var(--primary); --color-onprimary: var(--onprimary); --color-goldink: var(--goldink); --color-success: var(--success); --color-danger: var(--danger); --color-bar: var(--bar);
+  --color-gold: #f7b21b; --color-ongold: #0e111a; --color-night: #11141f; --color-nightline: #262c3f; --color-nightmuted: #a9b0c2;
+  --font-sans: 'Mulish Variable', system-ui, sans-serif;
+}
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: 'Mulish Variable', system-ui, sans-serif; font-weight: 500; font-size: 15px; line-height: 1.5; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 3px solid #f7b21b; outline-offset: 2px; }
+  dialog { margin: auto; max-width: none; max-height: none; background: transparent; color: inherit; }
+  dialog::backdrop { background: rgb(5 7 12 / 0.6); }
+}
+.num { font-variant-numeric: tabular-nums; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes spin360 { to { transform: rotate(360deg); } }
+@keyframes breathe { from { opacity: 0.45; transform: scale(0.92); } }
+@keyframes slip { 0% { opacity: 0; transform: translateY(-14px); } 15%, 42% { opacity: 1; transform: none; } 62% { opacity: 1; } 72%, 100% { opacity: 0; transform: translateY(40px); } }
+@keyframes nudge { 0%, 64%, 86%, 100% { transform: none; } 74% { transform: translateY(3px); } }
+@keyframes place { from { transform: scaleY(0.45); } }
+.rise { animation: rise 0.22s ease-out; }
+.appear { animation: appear 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
